@@ -4,7 +4,14 @@ defmodule PeaMCP.MixProject do
   def project do
     [
       app: :pea_mcp,
-      version: "0.1.0",
+      version: "0.1.1",
+      description: "Connect Pea to Model Context Protocol servers over stdio or Streamable HTTP.",
+      source_url: "https://github.com/PASDSALT/pea_mcp",
+      package: [
+        licenses: ["MIT"],
+        links: %{"GitHub" => "https://github.com/PASDSALT/pea_mcp"},
+        files: ~w(lib mix.exs README.md LICENSE .formatter.exs guides examples)
+      ],
       elixir: "~> 1.20",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -30,7 +37,7 @@ defmodule PeaMCP.MixProject do
 
   defp deps do
     [
-      {:pea, github: "PASDSALT/pea", tag: "v0.1.0"},
+      {:pea, "~> 0.1.1"},
       {:nimble_options, "~> 1.1"},
       {:jsv, "~> 0.28.3"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
@@ -57,6 +64,7 @@ defmodule PeaMCP.MixProject do
   defp docs do
     [
       main: "readme",
+      source_ref: "v0.1.1",
       # `mix check` builds docs in :test, where test/support is compiled in.
       filter_modules: fn mod, _meta -> not String.starts_with?(inspect(mod), "Pea.MCP.Test.") end,
       extras: ["README.md", "guides/howtos/how-to-connect-an-mcp-server.md"],

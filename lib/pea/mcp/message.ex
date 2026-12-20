@@ -14,7 +14,7 @@ defmodule Pea.MCP.Message do
           "_meta" => %{
             "io.modelcontextprotocol/protocolVersion" => "2026-07-28",
             "io.modelcontextprotocol/clientCapabilities" => %{},
-            "io.modelcontextprotocol/clientInfo" => %{"name" => "pea_mcp", "version" => "0.1.0"}
+            "io.modelcontextprotocol/clientInfo" => %{"name" => "pea_mcp", "version" => "0.1.1"}
           }
         }
       }

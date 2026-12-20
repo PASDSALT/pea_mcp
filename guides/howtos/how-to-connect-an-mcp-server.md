@@ -100,7 +100,7 @@ refuses a list with a name in it twice.
 
 ## Call MCP tools from codemode
 
-This example uses the optional [QuickJS runtime](https://github.com/PASDSALT/pea_codemode_quickjs/tree/v0.1.0).
+This example uses the optional [QuickJS runtime](https://github.com/PASDSALT/pea_codemode_quickjs/tree/v0.1.1).
 Pass `:codemode` to `Pea.MCP.tools/2`. Each tool gets that option:
 
 ```elixir
