@@ -12,7 +12,7 @@ defmodule Pea.MCP.Test.Model do
   def start(replies) do
     scripts = Enum.map(replies, &LoopbackServer.sse(body(&1)))
     {:ok, server} = LoopbackServer.start(scripts: scripts)
-    Pea.Model.new(Pea.API.LlamaCpp, "scripted", base_url: server.base_url)
+    Pea.Model.new(Pea.API.LocalMessages, "scripted", base_url: server.base_url)
   end
 
   defp body({:tool_call, id, name, arguments}) do

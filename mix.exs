@@ -4,13 +4,16 @@ defmodule PeaMCP.MixProject do
   def project do
     [
       app: :pea_mcp,
-      version: "0.1.1",
+      version: "0.2.0",
       description: "Connect Pea to Model Context Protocol servers over stdio or Streamable HTTP.",
       source_url: "https://github.com/PASDSALT/pea_mcp",
       package: [
         licenses: ["MIT"],
-        links: %{"GitHub" => "https://github.com/PASDSALT/pea_mcp"},
-        files: ~w(lib mix.exs README.md LICENSE .formatter.exs guides examples)
+        links: %{
+          "GitHub" => "https://github.com/PASDSALT/pea_mcp",
+          "Changelog" => "https://github.com/PASDSALT/pea_mcp/blob/main/CHANGELOG.md"
+        },
+        files: ~w(lib mix.exs README.md CHANGELOG.md LICENSE .formatter.exs guides examples)
       ],
       elixir: "~> 1.20",
       elixirc_paths: elixirc_paths(Mix.env()),
@@ -37,7 +40,7 @@ defmodule PeaMCP.MixProject do
 
   defp deps do
     [
-      {:pea, "~> 0.1.1"},
+      {:pea, "~> 0.2.0"},
       {:nimble_options, "~> 1.1"},
       {:jsv, "~> 0.28.3"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
@@ -64,10 +67,10 @@ defmodule PeaMCP.MixProject do
   defp docs do
     [
       main: "readme",
-      source_ref: "v0.1.1",
+      source_ref: "v0.2.0",
       # `mix check` builds docs in :test, where test/support is compiled in.
       filter_modules: fn mod, _meta -> not String.starts_with?(inspect(mod), "Pea.MCP.Test.") end,
-      extras: ["README.md", "guides/howtos/how-to-connect-an-mcp-server.md"],
+      extras: ["README.md", "CHANGELOG.md", "guides/howtos/how-to-connect-an-mcp-server.md"],
       groups_for_extras: ["How-to guides": ~r"guides/howtos/"]
     ]
   end

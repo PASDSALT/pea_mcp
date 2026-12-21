@@ -33,7 +33,7 @@ server["capabilities"]
 
 {:ok, session} =
   Pea.start_session(
-    model: Pea.Model.new(Pea.API.LlamaCpp, "qwen3-8b"),
+    model: Pea.Model.new(Pea.API.LocalMessages, "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M"),
     tools: [Pea.Tool.Read | mcp_tools]
   )
 
@@ -100,7 +100,7 @@ refuses a list with a name in it twice.
 
 ## Call MCP tools from codemode
 
-This example uses the optional [QuickJS runtime](https://github.com/PASDSALT/pea_codemode_quickjs/tree/v0.1.1).
+This example uses the optional [QuickJS runtime](https://github.com/PASDSALT/pea_codemode_quickjs/tree/v0.2.0).
 Pass `:codemode` to `Pea.MCP.tools/2`. Each tool gets that option:
 
 ```elixir

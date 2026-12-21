@@ -30,15 +30,15 @@ Add `:pea` and `:pea_mcp` to your `mix.exs` dependencies:
 ```elixir
 def deps do
   [
-    {:pea, "~> 0.1.1"},
-    {:pea_mcp, "~> 0.1.1"}
+    {:pea, "~> 0.2.0"},
+    {:pea_mcp, "~> 0.2.0"}
   ]
 end
 ```
 
 ### Run the standalone offline example (no model, API key, or Deno needed)
 
-From a checkout of this repository, run [examples/offline.exs](https://github.com/PASDSALT/pea_mcp/blob/v0.1.1/examples/offline.exs) (which launches the paired [examples/calculator.exs](https://github.com/PASDSALT/pea_mcp/blob/v0.1.1/examples/calculator.exs) server). It starts a local Elixir calculator over stdio, discovers `calc.add`, calls it as `mcp__demo__calc_add` through `Pea.Tool.call/3`, verifies the structured sum `42`, and stops the server. Only `elixir` on `PATH` is required:
+From a checkout of this repository, run [examples/offline.exs](https://github.com/PASDSALT/pea_mcp/blob/v0.2.0/examples/offline.exs) (which launches the paired [examples/calculator.exs](https://github.com/PASDSALT/pea_mcp/blob/v0.2.0/examples/calculator.exs) server). It starts a local Elixir calculator over stdio, discovers `calc.add`, calls it as `mcp__demo__calc_add` through `Pea.Tool.call/3`, verifies the structured sum `42`, and stops the server. Only `elixir` on `PATH` is required:
 
 ```sh
 mix deps.get --check-locked
@@ -88,7 +88,7 @@ client =
   )
 
 {:ok, mcp_tools} = Pea.MCP.tools(client)
-model = Pea.Model.new(Pea.API.LlamaCpp, "qwen3-8b")
+model = Pea.Model.new(Pea.API.LocalMessages, "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M")
 {:ok, session} = Pea.start_session(model: model, tools: [Pea.Tool.Read | mcp_tools])
 :ok = Pea.stop_session(session)
 ```
@@ -134,9 +134,9 @@ mix test --include external test/pea/mcp/linear_test.exs
 
 ## License and dependencies
 
-The [MIT License](https://github.com/PASDSALT/pea_mcp/blob/v0.1.1/LICENSE) covers Pea.MCP's original code, tests, examples, and documentation in this repository.
+The [MIT License](https://github.com/PASDSALT/pea_mcp/blob/v0.2.0/LICENSE) covers Pea.MCP's original code, tests, examples, and documentation in this repository.
 
 Mix fetches dependencies separately, each under its own license:
 
-- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, `~> 0.1.1`), [nimble_options](https://hex.pm/packages/nimble_options) (Apache 2.0), and [jsv](https://hex.pm/packages/jsv) (Apache 2.0), along with Pea's Hex dependencies.
+- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, `~> 0.2.0`), [nimble_options](https://hex.pm/packages/nimble_options) (Apache 2.0), and [jsv](https://hex.pm/packages/jsv) (Apache 2.0), along with Pea's Hex dependencies.
 - **Development and test:** [credo](https://hex.pm/packages/credo) (MIT), [dialyxir](https://hex.pm/packages/dialyxir) (Apache 2.0), and [ex_doc](https://hex.pm/packages/ex_doc) (Apache 2.0).
